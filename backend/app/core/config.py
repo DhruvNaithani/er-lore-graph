@@ -1,4 +1,4 @@
-from typing import List, Union
+from typing import Any, List, Union
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -39,18 +39,29 @@ class Settings(BaseSettings):
             return clean if clean else "openai/gpt-oss-120b"
         return "openai/gpt-oss-120b"
 
-    # Allowed CORS Origins
-    BACKEND_CORS_ORIGINS: List[str] = [
+    # Allowed CORS Origins (Accepts list, comma-separated string, JSON, or wildcards)
+    BACKEND_CORS_ORIGINS: Any = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ]
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod
-    def assemble_cors_origins(cls, v: Union[str, List[str]]) -> List[str]:
-        if isinstance(v, str) and not v.startswith("["):
-            return [i.strip() for i in v.split(",") if i.strip()]
-        return v
+    def assemble_cors_origins(cls, v: Any) -> List[str]:
+        if isinstance(v, str):
+            clean = v.strip().strip("'\"")
+            if clean.startswith("[") and clean.endswith("]"):
+                try:
+                    import json
+                    parsed = json.loads(clean)
+                    if isinstance(parsed, list):
+                        return [str(x).strip().strip("'\"") for x in parsed if str(x).strip()]
+                except Exception:
+                    clean = clean[1:-1]
+            return [i.strip().strip("'\"") for i in clean.split(",") if i.strip().strip("'\"")]
+        elif isinstance(v, list):
+            return [str(i).strip().strip("'\"") for i in v if str(i).strip()]
+        return ["*"]
 
     model_config = SettingsConfigDict(
         env_file=".env",
