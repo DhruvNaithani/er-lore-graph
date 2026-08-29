@@ -12,8 +12,7 @@ from app.models.lore import (
     PathResponse,
 )
 from app.services.graph_service import graph_service
-from app.services.llm_service import llm_service
-from app.services.lore_service import lore_service
+from app.services.graphrag_engine import graphrag_engine
 
 router = APIRouter()
 
@@ -21,26 +20,11 @@ router = APIRouter()
 @router.post("/ask", response_model=LoreAskResponse, status_code=status.HTTP_200_OK)
 async def ask_lore(payload: LoreAskRequest) -> LoreAskResponse:
     """
-    Primary GraphRAG endpoint: Extracts Neo4j context for a user question and synthesizes
-    an accurate, grounded lore narrative using Groq's Llama 3 with in-game source citations.
+    Primary GraphRAG endpoint: Performs dense vector similarity search, multi-hop graph
+    traversal, and Groq LLM narrative synthesis with in-game provenance citations.
     """
     try:
-        # 1. Retrieve dense GraphRAG context from Neo4j
-        graph_context, sources, entities = await lore_service.retrieve_context_for_query(
-            query=payload.question, max_entities=6
-        )
-
-        # 2. Generate narrative via Groq LLM
-        answer = await llm_service.generate_lore_answer(
-            question=payload.question, graph_context=graph_context
-        )
-
-        return LoreAskResponse(
-            question=payload.question,
-            answer=answer,
-            sources_used=sources,
-            context_used=graph_context,
-        )
+        return await graphrag_engine.ask_lore(question=payload.question, max_entities=6)
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

@@ -45,10 +45,13 @@ app = FastAPI(
 )
 
 # Configure Cross-Origin Resource Sharing (CORS) for Frontend
+cors_origins = settings.BACKEND_CORS_ORIGINS
+allow_all = "*" in cors_origins
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.BACKEND_CORS_ORIGINS,
-    allow_credentials=True,
+    allow_origins=cors_origins,
+    allow_credentials=not allow_all,
     allow_methods=["*"],
     allow_headers=["*"],
 )
