@@ -44,16 +44,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Configure Cross-Origin Resource Sharing (CORS) for Frontend
-cors_origins = settings.BACKEND_CORS_ORIGINS
-allow_all = "*" in cors_origins
-
+# Configure Cross-Origin Resource Sharing (CORS) for Frontend & Deployment
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=cors_origins,
-    allow_credentials=not allow_all,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
 
 # Mount aggregated API v1 router

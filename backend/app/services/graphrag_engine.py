@@ -96,13 +96,17 @@ class EmbeddingEngine:
         if not clean_text:
             return [0.0] * settings.VECTOR_DIMENSIONS
 
-        model = await self.get_model()
+        try:
+            model = await self.get_model()
 
-        def _encode():
-            vector = model.encode(clean_text, normalize_embeddings=True)
-            return [float(x) for x in vector]
+            def _encode():
+                vector = model.encode(clean_text, normalize_embeddings=True)
+                return [float(x) for x in vector]
 
-        return await asyncio.to_thread(_encode)
+            return await asyncio.to_thread(_encode)
+        except Exception as e:
+            logger.warning(f"Embedding generation bypassed (fallback to Cypher graph matching): {e}")
+            return [0.0] * settings.VECTOR_DIMENSIONS
 
     async def embed_documents(self, texts: List[str], batch_size: int = 64) -> List[List[float]]:
         """Asynchronously batch-encodes document strings."""
