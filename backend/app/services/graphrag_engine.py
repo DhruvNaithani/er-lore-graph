@@ -66,46 +66,74 @@ PRODUCTION_MODELS: List[str] = [
 # 1. Local Dense Vector Embedding Engine
 # ===========================================================================
 class EmbeddingEngine:
-    """Manages local sentence embedding generation asynchronously without blocking the event loop."""
+    """Manages lightweight, low-memory sentence embeddings (using FastEmbed/ONNX or SentenceTransformers)."""
 
     def __init__(self, model_name: str = settings.EMBEDDING_MODEL_NAME) -> None:
         self.model_name = model_name
         self._model = None
+        self._engine_type = None
         self._lock = asyncio.Lock()
 
     def _load_model(self):
-        """Synchronously loads the SentenceTransformer model into memory."""
-        if self._model is None:
-            logger.info(f"Loading local SentenceTransformer model '{self.model_name}'...")
+        """Loads FastEmbed (ONNX, <40MB RAM) or SentenceTransformer with safe fallback."""
+        if self._model is not None:
+            return self._model
+
+        # 1. Try FastEmbed (Lightweight ONNX runtime, under 40MB RAM)
+        try:
+            from fastembed import TextEmbedding
+            logger.info("Initializing ultra-lightweight FastEmbed ONNX engine...")
+            self._model = TextEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2")
+            self._engine_type = "fastembed"
+            logger.info("FastEmbed initialized successfully.")
+            return self._model
+        except Exception as e:
+            logger.warning(f"FastEmbed not available ({e}), trying SentenceTransformer...")
+
+        # 2. Try SentenceTransformer if available
+        try:
             from sentence_transformers import SentenceTransformer
+            logger.info(f"Loading SentenceTransformer model '{self.model_name}'...")
             self._model = SentenceTransformer(self.model_name)
-            logger.info("SentenceTransformer model initialized successfully.")
-        return self._model
+            self._engine_type = "sentence_transformers"
+            logger.info("SentenceTransformer model initialized.")
+            return self._model
+        except Exception as e:
+            logger.warning(f"SentenceTransformer unavailable ({e}). GraphRAG will use Cypher graph retrieval.")
+            self._engine_type = "none"
+            return None
 
     async def get_model(self):
         """Thread-safe async accessor for the embedding model."""
-        if self._model is None:
+        if self._model is None and self._engine_type is None:
             async with self._lock:
-                if self._model is None:
+                if self._model is None and self._engine_type is None:
                     await asyncio.to_thread(self._load_model)
         return self._model
 
     async def embed_query(self, text: str) -> List[float]:
-        """Asynchronously encodes a single search query into a 384-dim normalized float vector."""
+        """Asynchronously encodes a search query into a 384-dim normalized float vector."""
         clean_text = text.strip()
         if not clean_text:
             return [0.0] * settings.VECTOR_DIMENSIONS
 
         try:
             model = await self.get_model()
+            if model is None:
+                return [0.0] * settings.VECTOR_DIMENSIONS
 
-            def _encode():
-                vector = model.encode(clean_text, normalize_embeddings=True)
-                return [float(x) for x in vector]
-
-            return await asyncio.to_thread(_encode)
+            if self._engine_type == "fastembed":
+                def _encode_fast():
+                    embeddings = list(model.embed([clean_text]))
+                    return [float(x) for x in embeddings[0]]
+                return await asyncio.to_thread(_encode_fast)
+            else:
+                def _encode_st():
+                    vector = model.encode(clean_text, normalize_embeddings=True)
+                    return [float(x) for x in vector]
+                return await asyncio.to_thread(_encode_st)
         except Exception as e:
-            logger.warning(f"Embedding generation bypassed (fallback to Cypher graph matching): {e}")
+            logger.warning(f"Embedding generation skipped ({e}), falling back to Cypher graph traversal.")
             return [0.0] * settings.VECTOR_DIMENSIONS
 
     async def embed_documents(self, texts: List[str], batch_size: int = 64) -> List[List[float]]:

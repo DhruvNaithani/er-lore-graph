@@ -3,4 +3,4 @@ uvicorn[standard]>=0.28.0
 pydantic-settings>=2.2.1
 neo4j>=5.18.0
 groq>=0.5.0
-sentence-transformers>=2.2.2
+fastembed>=0.2.7
