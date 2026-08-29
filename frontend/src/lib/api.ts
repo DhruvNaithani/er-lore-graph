@@ -1,6 +1,8 @@
 import {
   EntityDetailResponse,
   EntityNode,
+  LoreAskRequest,
+  LoreAskResponse,
   LoreContextResponse,
   PathResponse,
 } from "./types";
