@@ -1,0 +1,103 @@
+{
+  "success": true,
+  "count": 12,
+  "total": 12,
+  "data": [
+    {
+      "id": "concept_tarnished",
+      "name": "The Tarnished",
+      "category": "Foundational Lore",
+      "description": "Warriors of the Lands Between who were once stripped of the golden light of Grace by Queen Marika and driven into exile across the sea. Long after the Elden Ring was shattered and the Demigods waged the deadlock of the Shattering war, the Guidance of Grace was rekindled, calling the dead and exiled Tarnished back across the fog to stand before the Elden Ring and become the new Elden Lord.",
+      "quote": "Arise now, ye Tarnished. Ye dead, who yet live. The call of long-lost grace speaks to us all.",
+      "related_concepts": ["Guidance of Grace", "The Elden Ring", "Queen Marika the Eternal", "Elden Lord"]
+    },
+    {
+      "id": "concept_guidance_of_grace",
+      "name": "Guidance of Grace",
+      "category": "Foundational Lore",
+      "description": "The subtle golden rays of light extending outward from Sites of Grace across the Lands Between. Bestowed by the Greater Will and the Erdtree, the Guidance of Grace points the Tarnished toward their destiny, directing them to major dungeons, Demigods holding Great Runes, and ultimately to the foot of the Erdtree.",
+      "quote": "Touch the site of grace. Even now, the guidance of grace will show you the path you must walk.",
+      "related_concepts": ["The Tarnished", "Sites of Grace", "The Erdtree", "The Greater Will"]
+    },
+    {
+      "id": "concept_shattering",
+      "name": "The Shattering",
+      "category": "Historical Event",
+      "description": "The catastrophic war of succession that erupted across the Lands Between after Queen Marika shattered the Elden Ring. Marika's demigod offspring claimed the shards—the Great Runes—and fought for supremacy. The war ended in a bloody stalemate, with no victor emerging, causing the Greater Will to abandon them and recall the Tarnished.",
+      "quote": "A war in which no lord arose. A war leading to the abandonment by the Greater Will.",
+      "related_concepts": ["Queen Marika the Eternal", "The Elden Ring", "Great Runes", "The Tarnished"]
+    },
+    {
+      "id": "concept_elden_ring",
+      "name": "The Elden Ring",
+      "category": "Metaphysical Artifact",
+      "description": "The metaphysical source of the Erdtree and the cosmic framework governing the fundamental laws of life, death, and reality in the Lands Between. It is composed of Great Runes and the Rune of Death (Destined Death). Queen Marika shattered it, fracturing the Golden Order and bringing ruin to the realm.",
+      "quote": "The Elden Ring was broken. But by whom, or what? Look up at the sky. It burns.",
+      "related_concepts": ["Queen Marika the Eternal", "The Greater Will", "The Erdtree", "Great Runes"]
+    },
+    {
+      "id": "concept_queen_marika",
+      "name": "Queen Marika the Eternal",
+      "category": "Deity",
+      "description": "The sovereign goddess of the Lands Between and the vessel of the Elden Ring. She established the Golden Order by removing the Rune of Death from the Elden Ring. After the Night of the Black Knives and the death of Godwyn the Golden, Marika was driven to shatter the Elden Ring, leading to her imprisonment inside the Erdtree.",
+      "quote": "In Marika's own words: Hear me, Demigods. My children beloved. Make of thyselves that which ye desire. Be it a Lord. Be it a God. But should ye fail to become aught at all, ye will be forsaken.",
+      "related_concepts": ["The Elden Ring", "The Shattering", "The Erdtree", "Elden Lord"]
+    },
+    {
+      "id": "concept_greater_will",
+      "name": "The Greater Will",
+      "category": "Outer God",
+      "description": "The cosmic Outer God of order and creation that sent the Golden Order, the Elden Beast, and the Two Fingers to govern the Lands Between. It chose Marika as its god-vessel to embody the Elden Ring and nurture the Erdtree.",
+      "quote": "The Greater Will has not abandoned the realm. It awaits a Tarnished of no renown to repair the broken ring.",
+      "related_concepts": ["The Elden Ring", "Two Fingers", "The Erdtree", "Queen Marika the Eternal"]
+    },
+    {
+      "id": "concept_erdtree",
+      "name": "The Erdtree",
+      "category": "World Landmark",
+      "description": "The colossal golden tree standing at the center of the Lands Between in Leyndell, Royal Capital. It is the living physical manifestation of the Elden Ring and the source of Grace, blessings, and rebirth throughout the realm.",
+      "quote": "All life in the Lands Between was born from the Erdtree, and to the Erdtree all life eventually returns.",
+      "related_concepts": ["The Elden Ring", "Queen Marika the Eternal", "Guidance of Grace", "The Greater Will"]
+    },
+    {
+      "id": "concept_two_fingers",
+      "name": "The Two Fingers",
+      "category": "Cosmic Emissary",
+      "description": "Ancient, silent emissaries of the Greater Will that communicate divine intent to Finger Readers. They reside in the Roundtable Hold and across the Divine Towers, tasking the Tarnished with gathering Great Runes to mend the Elden Ring.",
+      "quote": "The Two Fingers have high hopes for you. Gather the Great Runes, and stand before the Elden Ring.",
+      "related_concepts": ["The Greater Will", "The Tarnished", "The Elden Ring"]
+    },
+    {
+      "id": "concept_elden_lord",
+      "name": "Elden Lord",
+      "category": "Title & Role",
+      "description": "The supreme title held by the consort to Queen Marika and ruler of the Lands Between. Historical Elden Lords include Godfrey (the First Elden Lord) and Radagon of the Golden Order. The ultimate goal of the Tarnished is to claim this mantle.",
+      "quote": "Fallen leaves tell a story. Of how a Tarnished became Elden Lord.",
+      "related_concepts": ["The Tarnished", "Queen Marika the Eternal", "The Elden Ring"]
+    },
+    {
+      "id": "concept_great_runes",
+      "name": "Great Runes",
+      "category": "Artifact",
+      "description": "Massive celestial shards of the shattered Elden Ring inherited by Queen Marika's demigod children (including Godrick, Radahn, Rykard, Morgott, Mohg, and Malenia). When reclaimed and empowered at Divine Towers, they grant immense power to the Tarnished.",
+      "quote": "Great Runes are the anchors of the Ring. Brandish them to mend the fabric of reality.",
+      "related_concepts": ["The Elden Ring", "The Shattering", "The Tarnished"]
+    },
+    {
+      "id": "concept_sites_of_grace",
+      "name": "Sites of Grace",
+      "category": "Sanctuary",
+      "description": "Sacred points of golden light resting across the Lands Between where the lost blessing of the Erdtree converges. Tarnished rest here to recover vigor, allocate flask tears, level up runes, and observe the Guidance of Grace.",
+      "quote": "Touch the lost grace. Its warmth will sustain you in this hostile land.",
+      "related_concepts": ["Guidance of Grace", "The Tarnished", "The Erdtree"]
+    },
+    {
+      "id": "concept_melina",
+      "name": "Melina",
+      "category": "Key Figure",
+      "description": "A mysterious maiden who appears to the Tarnished at the Site of Grace. Offering a pact, she acts as a Finger Maiden, turning runes into strength and providing the Spectral Steed Whistle (Torrent), in exchange for passage to the foot of the Erdtree.",
+      "quote": "Shall I turn your runes into strength? Let my hand rest upon you, for but a moment.",
+      "related_concepts": ["The Tarnished", "Sites of Grace", "The Erdtree"]
+    }
+  ]
+}
